@@ -1,6 +1,6 @@
 # Acoustic Interference Visualizer
 
-An undergraduate engineering project for visualizing acoustic standing waves. An ESP32 generates a tone, moves an I2S microphone along a lead-screw stage, measures the target-frequency amplitude, and streams position–amplitude pairs over Bluetooth Low Energy (BLE). A WeChat Mini Program controls scans, displays the envelope with Canvas, and estimates wavelength and sound speed.
+An engineering project for visualizing acoustic standing waves. An ESP32 generates a tone, moves an I2S microphone along a lead-screw stage, measures the target-frequency amplitude, and streams position–amplitude pairs over Bluetooth Low Energy (BLE). A WeChat Mini Program controls scans, displays the envelope with Canvas, and estimates wavelength and sound speed.
 
 ![System overview](docs/system-overview.png)
 
