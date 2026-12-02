@@ -50,4 +50,4 @@ docs/                 System image, hardware notes, and BLE protocol
 
 ## Contribution and reuse
 
-The project author designed and assembled the prototype, developed its firmware and Mini Program, integrated BLE communication and signal analysis, and performed the system experiment. The project was completed as an undergraduate thesis under academic supervision. No open-source license has been selected; obtain permission before reusing material beyond rights granted by law.
+I designed and assembled the prototype, developed its firmware and Mini Program, integrated BLE communication and signal analysis, and performed the system experiment. The project was completed as an undergraduate thesis.
