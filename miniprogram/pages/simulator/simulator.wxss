@@ -1,0 +1,274 @@
+/**
+ * 驻波交互演示页面样式 
+ */
+
+page {
+  background-color: #f5f5f5;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Canvas Container */
+.canvas-container {
+  position: relative;
+  background-color: #ffffff;
+  margin: 12px;
+  border-radius: 12px;
+  border: 1px solid #e7e5e4;
+  overflow: hidden;
+  height: 400px;
+}
+
+.wave-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Direction Labels */
+.direction-labels {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+
+.direction-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.direction-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.direction-item.reverse {
+  flex-direction: row-reverse;
+}
+
+.arrow-line {
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.arrow-line.red {
+  background-color: rgba(220, 38, 38, 0.8);
+}
+
+.arrow-line.blue {
+  background-color: rgba(37, 99, 235, 0.8);
+}
+
+.arrow-head {
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.direction-item:not(.reverse) .arrow-head.red {
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent rgba(220, 38, 38, 0.8);
+}
+
+.direction-item.reverse .arrow-head.blue {
+  border-width: 6px 10px 6px 0;
+  border-color: transparent rgba(37, 99, 235, 0.8) transparent transparent;
+}
+
+.direction-text {
+  font-size: 11px;
+  font-weight: 500;
+  color: #4e4e4e;
+}
+
+/* Legend */
+.legend {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.95);
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e7e5e4;
+}
+
+.legend.simple {
+  flex-direction: row;
+  gap: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-line {
+  width: 24px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-line.red {
+  background-color: rgba(220, 38, 38, 0.6);
+}
+
+.legend-line.blue {
+  background-color: rgba(37, 99, 235, 0.6);
+}
+
+.legend-line.black {
+  background-color: #0c0a09;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.legend-dot.filled {
+  background-color: #0c0a09;
+}
+
+.legend-dot.hollow {
+  border: 2px solid #0c0a09;
+  background-color: #ffffff;
+}
+
+.legend-text {
+  font-size: 12px;
+  font-weight: 400;
+  color: #4e4e4e;
+}
+
+/* Controls */
+.controls {
+  background-color: #ffffff;
+  margin: 0 12px 12px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e7e5e4;
+}
+
+/* Harmonic Section */
+.harmonic-section {
+  margin-bottom: 16px;
+}
+
+.section-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0c0a09;
+  margin-bottom: 10px;
+}
+
+.harmonic-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.harmonic-btn {
+  flex: 1;
+  height: 36px;
+  line-height: 36px;
+  text-align: center;
+  background-color: #f5f5f5;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #4e4e4e;
+  border: 1px solid transparent;
+}
+
+.harmonic-btn.active {
+  background-color: #292524;
+  color: #ffffff;
+}
+
+.harmonic-desc {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #777169;
+  text-align: center;
+}
+
+/* Control Buttons */
+.control-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.control-btn {
+  flex: 1;
+  height: 40px;
+  line-height: 40px;
+  background-color: #292524;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: none;
+}
+
+.control-btn.outline {
+  background-color: transparent;
+  color: #0c0a09;
+  border: 1px solid #d6d3d1;
+}
+
+.control-btn.outline.active {
+  background-color: #f0efed;
+  border-color: #292524;
+}
+
+/* Footer Actions */
+.footer-actions {
+  display: flex;
+  gap: 12px;
+  padding: 0 12px 16px;
+}
+
+.action-btn {
+  flex: 1;
+  height: 44px;
+  line-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: none;
+}
+
+.action-btn.primary {
+  background-color: #292524;
+  color: #ffffff;
+}
+
+.action-btn.primary:active {
+  background-color: #0c0a09;
+}
+
+.action-btn.outline {
+  background-color: transparent;
+  color: #0c0a09;
+  border: 1px solid #d6d3d1;
+}
+
+.action-btn.outline:active {
+  background-color: #fafafa;
+}

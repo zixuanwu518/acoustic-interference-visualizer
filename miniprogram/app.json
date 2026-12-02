@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/bind/bind",
+    "pages/home/home",
+    "pages/theory/concept/concept",
+    "pages/theory/derivation/derivation",
+    "pages/simulator/simulator",
+    "pages/history/history",
+    "pages/connect/connect",
+    "pages/params/params",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#f5f5f5",
+    "navigationBarTitleText": "Acoustic Lab",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f5f5",
+    "backgroundTextStyle": "dark"
+  },
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json",
+  "requiredBackgroundModes": [],
+  "permission": {
+    "scope.bluetooth": {
+      "desc": "需要使用蓝牙功能连接实验设备"
+    }
+  }
+}

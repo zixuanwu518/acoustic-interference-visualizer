@@ -1,0 +1,36 @@
+/**
+ * 公式渲染组件样式
+ * ElevenLabs Editorial Design System
+ */
+
+.formula-wrap {
+  background-color: #fafafa;
+  border-radius: 8px;
+  padding: 16px 20px;
+  margin: 16px 0;
+  text-align: center;
+  border: 1px solid #f0efed;
+}
+
+/* 重点公式 — 左侧带装饰竖线 */
+.formula-highlight {
+  border-left: 3px solid #292524;
+  background-color: #ffffff;
+}
+
+.formula-img {
+  width: 100%;
+  max-width: 600rpx;
+  display: block;
+  margin: 0 auto;
+}
+
+.formula-note {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: #777169;
+  margin-top: 8px;
+  line-height: 1.5;
+  text-align: center;
+}

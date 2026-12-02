@@ -1,0 +1,40 @@
+<view class="container">
+  <view class="header">
+    <text class="title">欢迎使用声波干涉测量系统</text>
+    <text class="subtitle">请绑定您的学号以开始使用</text>
+  </view>
+  
+  <view class="form-card">
+    <view class="form-item">
+      <text class="label">学号 *</text>
+      <input 
+        class="input" 
+        type="text" 
+        placeholder="请输入学号"
+        maxlength="20"
+        value="{{studentId}}"
+        bindinput="onStudentIdInput"
+      />
+    </view>
+    
+    <view class="form-item">
+      <text class="label">姓名（可选）</text>
+      <input 
+        class="input" 
+        type="text" 
+        placeholder="请输入姓名"
+        maxlength="20"
+        value="{{userName}}"
+        bindinput="onUserNameInput"
+      />
+    </view>
+    
+    <view class="error-msg" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+    
+    <view class="hint">
+      <text>学号用于标识您的实验数据，绑定后不可修改</text>
+    </view>
+    
+    <button class="bind-btn" bindtap="onBind">确认绑定</button>
+  </view>
+</view>

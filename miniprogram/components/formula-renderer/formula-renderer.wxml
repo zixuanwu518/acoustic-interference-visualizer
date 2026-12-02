@@ -1,0 +1,16 @@
+<!--
+  公式渲染组件
+  通过预渲染的 PNG 图片展示 LaTeX 公式
+  用法: <formula-renderer src="/assets/formulas/s1_standing_wave.png" highlight="{{true}}" note="其中 A 为振幅" />
+-->
+<view class="formula-wrap {{highlight ? 'formula-highlight' : ''}}">
+  <image
+    class="formula-img"
+    src="{{src}}"
+    mode="widthFix"
+    lazy-load="{{true}}"
+    binderror="onError"
+    bindload="onLoad"
+  ></image>
+  <text class="formula-note" wx:if="{{note}}">{{note}}</text>
+</view>

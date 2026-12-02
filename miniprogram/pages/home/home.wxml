@@ -1,0 +1,64 @@
+<view class="container">
+  <!-- Header -->
+  <view class="header">
+    <text class="title">声波干涉测量系统</text>
+    <text class="subtitle" wx:if="{{studentId}}">学号: {{studentId}}</text>
+  </view>
+
+  <!-- Main Actions -->
+  <view class="main-actions">
+    <view class="action-card theory" bindtap="goToTheory">
+      <view class="card-content">
+        <text class="card-title">理论教程</text>
+        <text class="card-desc">驻波原理、交互演示</text>
+        <text class="card-status" wx:if="{{progress.conceptCompleted}}">已完成概念学习</text>
+      </view>
+      <view class="card-arrow">></view>
+    </view>
+
+    <view class="action-card experiment" bindtap="goToExperiment">
+      <view class="card-content">
+        <text class="card-title">开始实验</text>
+        <text class="card-desc">连接设备、测量声速</text>
+      </view>
+      <view class="card-arrow">></view>
+    </view>
+  </view>
+
+  <!-- History Section -->
+  <view class="history-section" wx:if="{{history.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">最近实验记录</text>
+      <text class="view-all" bindtap="goToHistory">查看全部</text>
+    </view>
+
+    <view class="history-list">
+      <view 
+        class="history-item" 
+        wx:for="{{history}}" 
+        wx:key="experimentId"
+        data-id="{{item.experimentId}}"
+        bindtap="viewHistoryDetail"
+      >
+        <view class="history-info">
+          <text class="history-name">{{item.experimentName}}</text>
+          <text class="history-meta">{{item.testGroupsCount}}组数据</text>
+        </view>
+        <view class="history-status {{item.isCompleted ? 'completed' : 'interrupted'}}">
+          {{item.isCompleted ? '已完成' : '已中断'}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty History -->
+  <view class="empty-history" wx:if="{{history.length === 0}}">
+    <text class="empty-text">暂无实验记录</text>
+    <text class="empty-hint">开始您的第一次实验吧</text>
+  </view>
+
+  <!-- Footer -->
+  <view class="footer">
+    <text class="logout-link" bindtap="onLogout">退出登录</text>
+  </view>
+</view>

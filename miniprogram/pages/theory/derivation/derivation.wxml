@@ -1,0 +1,325 @@
+<view class="container">
+  <!-- Progress Indicator -->
+  <view class="progress-bar">
+    <view 
+      class="progress-dot {{currentSection === index ? 'active' : ''}} {{currentSection > index ? 'completed' : ''}}"
+      wx:for="{{sections}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="goToSection">
+        <view class="dot-inner"></view>
+    </view>
+    <view class="progress-line">
+      <view class="progress-fill" style="width: {{(currentSection / (totalSections - 1)) * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- Section Header -->
+  <view class="section-header">
+    <text class="section-label">SECTION {{currentSection + 2}} · {{currentSection + 1}} / {{totalSections}}</text>
+    <text class="section-title">{{sections[currentSection].title}}</text>
+    <text class="section-subtitle">{{sections[currentSection].subtitle}}</text>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 0: 离散系统（3.1-3.2） -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 0}}">
+    <view class="card">
+      <text class="card-title">珠串模型</text>
+      <text class="card-text">
+        考虑由 N 个质量为 m 的珠子组成的珠串，珠子间距为 a，弦张力为 T。每个珠子的横向位移记为 ψⱼ(t)（小振动近似）。
+      </text>
+      <text class="card-text">
+        第 j 个珠子受到来自左侧和右侧弦的张力作用。来自左侧弦的张力竖直分量为：
+      </text>
+      <formula-renderer src="/assets/formulas/s2_force_left.png"></formula-renderer>
+      <text class="card-text">来自右侧弦的张力竖直分量为：</text>
+      <formula-renderer src="/assets/formulas/s2_force_right.png"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">牛顿第二定律</text>
+      <text class="card-text">
+        对第 j 个珠子应用牛顿第二定律，合力为两侧张力之差：
+      </text>
+      <formula-renderer src="/assets/formulas/s2_newton2.png" highlight="{{true}}"></formula-renderer>
+      <text class="card-text">
+        这是离散系统运动方程的核心。等号右边出现的差分格式 ψⱼ₊₁ − 2ψⱼ + ψⱼ₋₁ 将在第3节通过泰勒展开过渡到二阶偏导数。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">无限系统的简正模</text>
+      <text class="card-text">
+        利用空间平移不变性，寻找满足 Aⱼ₊₁ = βAⱼ 的解。设解的形式为：
+      </text>
+      <formula-renderer src="/assets/formulas/s2_eigenmode.png"></formula-renderer>
+      <text class="card-text">
+        代入运动方程，利用 Euler 公式化简后得到离散珠串的色散关系：
+      </text>
+      <formula-renderer src="/assets/formulas/s2_dispersion_hl.png" highlight="{{true}}" note="这就是离散珠串的色散关系"></formula-renderer>
+      <view class="insight-box">
+        <text class="insight-label">教学重点</text>
+        <text class="insight-text">
+          离散系统的色散关系 ω ∝ |sin(ka/2)| 在 ka ≪ 1 时近似为线性（ω ≈ vk），这就是连续极限的物理条件。
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 1: 连续极限与波动方程 + 分离变量法（3.3-3.4） -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 1}}">
+    <view class="card">
+      <text class="card-title">泰勒展开：物理中的化归思想</text>
+      <text class="card-text">
+        当 ka ≪ 1（波长 ≫ 间距），对 A(x ± a) 做泰勒展开：
+      </text>
+      <formula-renderer src="/assets/formulas/s3_taylor_plus.png"></formula-renderer>
+      <formula-renderer src="/assets/formulas/s3_taylor_minus.png"></formula-renderer>
+      <text class="card-text">代入离散方程中的差分，得到关键恒等式：</text>
+      <formula-renderer src="/assets/formulas/s3_key_identity_hl.png" highlight="{{true}}" note="物理系学生必须掌握的化归思想：将离散差分格式转化为连续微分格式"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">一维波动方程</text>
+      <text class="card-text">
+        将泰勒展开结果代入离散方程，取 a → 0 同时保持线密度 ρ_L = m/a 为常数：
+      </text>
+      <formula-renderer src="/assets/formulas/s3_discrete_eq.png"></formula-renderer>
+      <formula-renderer src="/assets/formulas/s3_wave_eq_hl.png" highlight="{{true}}" note="一维波动方程，其中 v = √(T/ρ_L)"></formula-renderer>
+      <text class="card-text">
+        波动方程表明：弦上某点的加速度与该点处的曲率成正比。比例系数 v² 决定了波传播的速度，波速只与弦的张力 T 和线密度 ρ_L 有关，与振幅无关。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">分离变量法</text>
+      <text class="card-text">
+        假设解可分离为空间部分和时间部分的乘积：
+      </text>
+      <formula-renderer src="/assets/formulas/s3_separation.png"></formula-renderer>
+      <text class="card-text">代入波动方程，两边除以 A(x)B(t)：</text>
+      <formula-renderer src="/assets/formulas/s3_separated.png"></formula-renderer>
+      <text class="card-text">
+        左边仅依赖 t，右边仅依赖 x，故两边必须等于同一常数 −ω²。由此得到两个常微分方程：
+      </text>
+      <view class="ode-group">
+        <view class="ode-item">
+          <text class="ode-label">时间方程</text>
+          <formula-renderer src="/assets/formulas/s3_time_ode.png"></formula-renderer>
+          <text class="ode-sol">解：B(t) = B₀cos(ωt + φ)</text>
+        </view>
+        <view class="ode-item">
+          <text class="ode-label">空间方程（Helmholtz方程）</text>
+          <formula-renderer src="/assets/formulas/s3_spatial_ode.png"></formula-renderer>
+          <text class="ode-sol">解：A(x) = A₀sin(kx + α)</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 2: 边界条件（3.5） -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 2}}">
+    <view class="card">
+      <text class="card-title">本征值问题的物理本质</text>
+      <view class="insight-box" style="margin-top: 0; margin-bottom: 16px;">
+        <text class="insight-label">核心认识</text>
+        <text class="insight-text">
+          驻波条件实际上是解偏微分方程时的本征值问题。不同边界（Fixed/Free）只是在筛选不同的波矢 kₙ。
+        </text>
+      </view>
+      <text class="card-text">
+        空间方程 A'' + k²A = 0 的通解为 A(x) = C₃cos(kx) + C₄sin(kx)，其中波数 k 尚未确定。边界条件的作用正是从连续谱中筛选出允许存在的离散波矢。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">三种基本边界条件</text>
+      <!-- 表格样式 -->
+      <view class="bc-table">
+        <view class="bc-row bc-header">
+          <text class="bc-cell bc-type">边界类型</text>
+          <text class="bc-cell bc-cond">数学条件</text>
+          <text class="bc-cell bc-quant">量子化条件</text>
+        </view>
+        <view class="bc-row">
+          <text class="bc-cell bc-type">Fixed-Fixed</text>
+          <text class="bc-cell bc-cond">ψ(0)=ψ(L)=0</text>
+          <text class="bc-cell bc-quant">kₙ = nπ/L</text>
+        </view>
+        <view class="bc-row">
+          <text class="bc-cell bc-type">Fixed-Free</text>
+          <text class="bc-cell bc-cond">ψ(0)=0, ∂ψ/∂x(L)=0</text>
+          <text class="bc-cell bc-quant">kₙ = (2n-1)π/(2L)</text>
+        </view>
+        <view class="bc-row">
+          <text class="bc-cell bc-type">Free-Free</text>
+          <text class="bc-cell bc-cond">∂ψ/∂x(0)=∂ψ/∂x(L)=0</text>
+          <text class="bc-cell bc-quant">kₙ = nπ/L</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">求解过程（Fixed-Fixed）</text>
+      <text class="card-text">
+        由 ψ(0,t) = 0 得 A(0) = 0，即 C₃ = 0，故 A(x) = C₄sin(kx)。
+      </text>
+      <text class="card-text">
+        由 ψ(L,t) = 0 得 sin(kL) = 0，即 kL = nπ。
+      </text>
+      <formula-renderer src="/assets/formulas/s4_ff_quant_hl.png" highlight="{{true}}" note="量子化条件"></formula-renderer>
+      <formula-renderer src="/assets/formulas/s4_ff_mode_hl.png" highlight="{{true}}" note="简正模波函数"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">Fixed-Free 边界</text>
+      <text class="card-text">
+        一端固定一端自由时，自由端处斜率为零（波腹）：
+      </text>
+      <formula-renderer src="/assets/formulas/s4_freedree_quant_hl.png" highlight="{{true}}" note="注意：频率只含奇数谐波"></formula-renderer>
+      <text class="card-text">
+        这解释了为什么管乐器（一端开放一端封闭）只能产生奇数次谐波。
+      </text>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 3: 综合应用 + 讨论 -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 3}}">
+    <view class="card">
+      <text class="card-title">色散关系的物理意义</text>
+      <text class="card-text">
+        连续弦的色散关系为 ω = vk，是线性关系，因此无色散——所有频率的波以相同速度传播，波形不会畸变。
+      </text>
+      <formula-renderer src="/assets/formulas/s5_disp_cont.png"></formula-renderer>
+      <text class="card-text">
+        离散珠串的色散关系在高波数（短波长）下明显偏离线性，因此存在色散——不同频率的波以不同速度传播，波形会逐渐展宽。
+      </text>
+      <formula-renderer src="/assets/formulas/s5_disp_disc.png"></formula-renderer>
+      <view class="insight-box">
+        <text class="insight-label">物理直觉</text>
+        <text class="insight-text">
+          为什么离散系统会出现色散？因为质量惯性导致相邻质点间的振动传递存在延迟。波长越短（ka 越大），延迟效应越明显，色散越严重。
+        </text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">物理应用实例</text>
+      <view class="app-list">
+        <view class="app-item">
+          <view class="app-num">1</view>
+          <view class="app-body">
+            <text class="app-title">乐器声学</text>
+            <text class="app-desc">吉他、小提琴的弦振动，基频 f₁ = v/(2L)，泛音为基频的整数倍</text>
+          </view>
+        </view>
+        <view class="app-item">
+          <view class="app-num">2</view>
+          <view class="app-body">
+            <text class="app-title">量子力学类比</text>
+            <text class="app-desc">一维无限深势阱中的波函数与 Fixed-Fixed 驻波完全相同</text>
+          </view>
+        </view>
+        <formula-renderer src="/assets/formulas/s5_quantum_well.png"></formula-renderer>
+        <view class="app-item">
+          <view class="app-num">3</view>
+          <view class="app-body">
+            <text class="app-title">声波干涉仪</text>
+            <text class="app-desc">本课题的声波干涉可视化实验仪，利用驻波的声压分布特性进行精密测量</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">讨论与拓展</text>
+      <view class="discuss-list">
+        <view class="discuss-item">
+          <text class="discuss-q">为什么离散系统会出现色散？</text>
+          <text class="discuss-a">质量惯性导致相邻质点间的振动传递存在延迟。</text>
+        </view>
+        <view class="discuss-item">
+          <text class="discuss-q">连续极限的物理条件是什么？</text>
+          <text class="discuss-a">关心波长 λ ≫ 质点间距 a，即 ka ≪ 1。</text>
+        </view>
+        <view class="discuss-item">
+          <text class="discuss-q">边界条件如何改变系统性质？</text>
+          <text class="discuss-a">不同边界条件筛选不同的波矢 kₙ，从而改变系统的模态结构和频率谱。</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">拓展资料</text>
+      <text class="card-text">
+        以下PDF文档包含更深入的数学推导和物理讨论，供有兴趣的同学进一步学习。
+      </text>
+      <view class="pdf-list">
+        <view class="pdf-item" bindtap="downloadAndOpenPDF" data-url="/assets/pdfs/continuum_limit.pdf" data-filename="continuum_limit.pdf">
+          <view class="pdf-icon">
+            <text class="pdf-icon-text">PDF</text>
+          </view>
+          <view class="pdf-info">
+            <text class="pdf-title">Continuum Limit and Fourier Series</text>
+            <text class="pdf-desc">连续极限与傅里叶级数的详细数学推导</text>
+            <text class="pdf-meta">约 0.9 MB · 点击下载/预览</text>
+          </view>
+          <view class="pdf-action">
+            <text class="pdf-arrow">›</text>
+          </view>
+        </view>
+        <view class="pdf-item" bindtap="downloadAndOpenPDF" data-url="/assets/pdfs/wave_text.pdf" data-filename="wave_text.pdf">
+          <view class="pdf-icon">
+            <text class="pdf-icon-text">PDF</text>
+          </view>
+          <view class="pdf-info">
+            <text class="pdf-title">Bluetooth Audio Acquisition</text>
+            <text class="pdf-desc">基于蓝牙的实时音频数据采集框架（参考论文）</text>
+            <text class="pdf-meta">约 0.9 MB · 点击下载/预览</text>
+          </view>
+          <view class="pdf-action">
+            <text class="pdf-arrow">›</text>
+          </view>
+        </view>
+      </view>
+      <view class="insight-box" style="margin-top: 16px;">
+        <text class="insight-label">提示</text>
+        <text class="insight-text">
+          点击文档即可下载并预览。在预览界面点击右上角菜单可以将PDF保存到手机本地。
+        </text>
+      </view>
+    </view>
+
+    <view class="cta-card">
+      <text class="cta-text">理论推导完成，去交互演示验证吧</text>
+      <button class="cta-btn primary" bindtap="goToSimulator">进入演示</button>
+    </view>
+  </view>
+
+  <!-- Navigation Footer -->
+  <view class="nav-footer">
+    <button 
+      class="nav-btn outline {{currentSection === 0 ? 'disabled' : ''}}"
+      bindtap="prevSection"
+      disabled="{{currentSection === 0}}"
+    >上一节</button>
+    <button 
+      wx:if="{{currentSection < totalSections - 1}}"
+      class="nav-btn primary"
+      bindtap="nextSection"
+    >下一节</button>
+    <button 
+      wx:if="{{currentSection === totalSections - 1}}"
+      class="nav-btn primary"
+      bindtap="goToSimulator"
+    >进入演示</button>
+  </view>
+</view>

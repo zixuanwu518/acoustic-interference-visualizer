@@ -1,0 +1,239 @@
+/**
+ * 入口选择页面样式
+ */
+
+page {
+  background-color: #f5f5f5;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 48px 24px 96px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.title {
+  display: block;
+  font-size: 32px;
+  font-weight: 300;
+  line-height: 1.13;
+  color: #0c0a09;
+  letter-spacing: -0.32px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.47;
+  color: #777169;
+  letter-spacing: 0.15px;
+}
+
+/* Main Actions */
+.main-actions {
+  margin-bottom: 48px;
+}
+
+.action-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 16px;
+  border: 1px solid #e7e5e4;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}
+
+.action-card:active {
+  background-color: #fafafa;
+}
+
+.action-card:last-child {
+  margin-bottom: 0;
+}
+
+.card-content {
+  flex: 1;
+}
+
+.card-title {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #0c0a09;
+  margin-bottom: 4px;
+}
+
+.card-desc {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.47;
+  color: #777169;
+}
+
+.card-status {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #16a34a;
+  letter-spacing: 0.96px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.card-arrow {
+  font-size: 20px;
+  font-weight: 400;
+  color: #a8a29e;
+  margin-left: 16px;
+}
+
+/* History Section */
+.history-section {
+  margin-bottom: 48px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.44;
+  color: #0c0a09;
+  letter-spacing: 0.18px;
+}
+
+.view-all {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #292524;
+}
+
+.view-all:active {
+  color: #0c0a09;
+}
+
+.history-list {
+  background-color: #ffffff;
+  border-radius: 16px;
+  border: 1px solid #e7e5e4;
+  overflow: hidden;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0efed;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-item:active {
+  background-color: #fafafa;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-name {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #0c0a09;
+  margin-bottom: 4px;
+}
+
+.history-meta {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777169;
+}
+
+.history-status {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.96px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background-color: #f0efed;
+}
+
+.history-status.completed {
+  color: #16a34a;
+  background-color: rgba(22, 163, 74, 0.1);
+}
+
+.history-status.interrupted {
+  color: #777169;
+}
+
+/* Empty History */
+.empty-history {
+  text-align: center;
+  padding: 48px 24px;
+  margin-bottom: 48px;
+}
+
+.empty-text {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #4e4e4e;
+  margin-bottom: 8px;
+}
+
+.empty-hint {
+  display: block;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #a8a29e;
+}
+
+/* Footer */
+.footer {
+  text-align: center;
+  padding-top: 24px;
+}
+
+.logout-link {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777169;
+}
+
+.logout-link:active {
+  color: #0c0a09;
+}

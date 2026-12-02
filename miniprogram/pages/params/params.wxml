@@ -1,0 +1,140 @@
+<view class="container">
+
+  <!-- Page Header -->
+  <view class="page-header">
+    <view class="page-title">实验参数</view>
+    <view class="page-subtitle">配置测量参数</view>
+  </view>
+
+  <!-- Signal Parameters Card -->
+  <view class="card param-card">
+    <view class="card-header">
+      <view class="section-icon">Sig</view>
+      <view class="card-title">信号与采样</view>
+    </view>
+
+    <view class="param-list">
+      <view class="param-input-group">
+        <view class="input-header">
+          <text class="input-name">发声频率</text>
+          <text class="input-unit">Hz</text>
+        </view>
+        <input class="modern-input"
+               type="number"
+               value="{{freq}}"
+               placeholder="例：10000"
+               placeholder-style="color:#C7C7CC;"
+               bindinput="onFreqInput"
+               bindblur="onFreqBlur"/>
+        <!-- 频率提示 -->
+        <view class="freq-hint {{freqWarningType}}" wx:if="{{freqWarning}}">
+          <text class="hint-text">{{freqWarning}}</text>
+        </view>
+      </view>
+
+      <view class="param-input-group">
+        <view class="input-header">
+          <text class="input-name">单点采样时间</text>
+          <text class="input-unit">ms</text>
+        </view>
+        <input class="modern-input"
+               type="number"
+               value="{{samplingTime}}"
+               placeholder="例：2000"
+               placeholder-style="color:#C7C7CC;"
+               bindinput="onTimeInput"
+               bindblur="onTimeBlur"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- Environment Parameters Card -->
+  <view class="card param-card">
+    <view class="card-header">
+      <view class="section-icon">Env</view>
+      <view class="card-title">环境参数</view>
+    </view>
+
+    <view class="param-list">
+      <view class="param-input-group">
+        <view class="input-header">
+          <text class="input-name">环境温度</text>
+          <text class="input-unit">°C</text>
+        </view>
+        <input class="modern-input"
+               type="digit"
+               value="{{temperature}}"
+               placeholder="例：25.0"
+               placeholder-style="color:#C7C7CC;"
+               bindinput="onTempInput"
+               bindblur="onTempBlur"/>
+        <view class="temp-hint" wx:if="{{soundSpeed > 0}}">
+          <text class="hint-text">理论声速 {{soundSpeed}} m/s</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Motion Parameters Card -->
+  <view class="card param-card">
+    <view class="card-header">
+      <view class="section-icon">Mtr</view>
+      <view class="card-title">步进电机行程</view>
+    </view>
+
+    <view class="param-list">
+      <view class="param-input-group">
+        <view class="input-header">
+          <text class="input-name">单次步进距离</text>
+          <text class="input-unit">mm</text>
+        </view>
+        <input class="modern-input"
+               type="digit"
+               value="{{stepDistance}}"
+               placeholder="例：2.0"
+               placeholder-style="color:#C7C7CC;"
+               bindinput="onDistInput"
+               bindblur="onDistBlur"/>
+      </view>
+
+      <view class="param-input-group">
+        <view class="input-header">
+          <text class="input-name">总测试点数</text>
+          <text class="input-unit">次</text>
+        </view>
+        <input class="modern-input"
+               type="number"
+               value="{{totalPoints}}"
+               placeholder="例：30"
+               placeholder-style="color:#C7C7CC;"
+               bindinput="onNumInput"
+               bindblur="onNumBlur"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- Preview Card -->
+  <view class="card preview-card">
+    <view class="card-header">
+      <view class="section-icon">Sum</view>
+      <view class="card-title">参数预览</view>
+    </view>
+    <view class="preview-grid">
+      <view class="preview-item">
+        <text class="preview-value accent">{{scanRange}}</text>
+        <text class="preview-label">扫描范围 (mm)</text>
+      </view>
+      <view class="preview-item">
+        <text class="preview-value">{{estimatedTime}}</text>
+        <text class="preview-label">估计耗时 (s)</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Start Button -->
+  <button class="btn-primary start-btn" bindtap="sendStartCommand">
+    <text class="btn-icon">Run</text>
+    <text>下发指令并开始测试</text>
+  </button>
+
+</view>

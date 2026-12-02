@@ -1,0 +1,128 @@
+/** 
+ * 学号绑定页面样式
+ */
+
+page {
+  background-color: #f5f5f5;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.title {
+  display: block;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #0c0a09;
+  letter-spacing: -0.48px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777169;
+  letter-spacing: 0.16px;
+}
+
+/* Form Card */
+.form-card {
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 32px 24px;
+  border: 1px solid #e7e5e4;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.form-item {
+  margin-bottom: 24px;
+}
+
+.form-item:last-of-type {
+  margin-bottom: 0;
+}
+
+.label {
+  display: block;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #292524;
+  margin-bottom: 8px;
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 12px 16px;
+  box-sizing: border-box;
+  border: 1px solid #d6d3d1;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: #0c0a09;
+  background-color: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #0c0a09;
+  border-width: 2px;
+}
+
+/* Error Message */
+.error-msg {
+  font-size: 14px;
+  font-weight: 400;
+  color: #dc2626;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* Hint */
+.hint {
+  margin: 24px 0;
+  padding: 12px 16px;
+  background-color: #fafafa;
+  border-radius: 8px;
+}
+
+.hint text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: #777169;
+}
+
+/* Bind Button */
+.bind-btn {
+  width: 100%;
+  height: 40px;
+  line-height: 40px;
+  background-color: #292524;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 9999px;
+  border: none;
+  margin-top: 8px;
+}
+
+.bind-btn:active {
+  background-color: #0c0a09;
+}

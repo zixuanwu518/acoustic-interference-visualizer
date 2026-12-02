@@ -1,0 +1,28 @@
+# Local WeChat settings and credentials
+miniprogram/project.private.config.json
+miniprogram/project.config.local.json
+miniprogram/.idea/
+miniprogram/node_modules/
+miniprogram/miniprogram_npm/
+
+# Generated caches and platform files
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+
+# Build output
+build/
+dist/
+*.bin
+*.elf
+*.map
+
+# Local exports and private data
+data/
+exports/
+*.xlsx
+*.csv

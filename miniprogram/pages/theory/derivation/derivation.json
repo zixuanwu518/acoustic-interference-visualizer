@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "理论推导",
+  "navigationBarBackgroundColor": "#f5f5f5",
+  "navigationBarTextStyle": "black",
+  "usingComponents": {
+    "formula-renderer": "/components/formula-renderer/formula-renderer"
+  }
+}

@@ -1,0 +1,88 @@
+<view class="container">
+
+  <!-- Page Header -->
+  <view class="page-header">
+    <view class="page-title">用户登录</view>
+    <view class="page-subtitle">Acoustic Interference System</view>
+  </view>
+
+  <!-- Login Card -->
+  <view class="card login-card">
+    <view class="login-hero">
+      <view class="login-icon">S</view>
+      <view class="login-title">声场干涉测量实验</view>
+      <view class="login-subtitle">请输入个人信息开始实验</view>
+    </view>
+
+    <!-- Name Input -->
+    <view class="input-group">
+      <view class="input-label">
+        <text class="label-icon">N</text>
+        <text>姓名</text>
+      </view>
+      <input class="modern-input"
+             type="text"
+             value="{{userName}}"
+             placeholder="请输入姓名"
+             placeholder-style="color:#C7C7CC;"
+             bindinput="onNameInput"
+             bindblur="onNameBlur"/>
+    </view>
+
+    <!-- Student ID Input -->
+    <view class="input-group">
+      <view class="input-label">
+        <text class="label-icon">ID</text>
+        <text>学号</text>
+      </view>
+      <input class="modern-input"
+             type="text"
+             value="{{studentId}}"
+             placeholder="请输入学号"
+             placeholder-style="color:#C7C7CC;"
+             bindinput="onIdInput"
+             bindblur="onIdBlur"/>
+    </view>
+
+    <!-- Login Button -->
+    <button class="btn-primary login-btn" bindtap="doLogin">
+      <text class="btn-icon">Go</text>
+      <text>进入系统</text>
+    </button>
+
+  </view>
+
+  <!-- Info Card -->
+  <view class="card info-card">
+    <view class="card-title">实验信息</view>
+    <view class="info-list">
+      <view class="info-item">
+        <view class="info-icon">01</view>
+        <view class="info-content">
+          <text class="info-label">实验名称</text>
+          <text class="info-value">声场干涉测量</text>
+        </view>
+      </view>
+      <view class="info-item">
+        <view class="info-icon">HW</view>
+        <view class="info-content">
+          <text class="info-label">设备要求</text>
+          <text class="info-value">Acoustic_Instrument</text>
+        </view>
+      </view>
+      <view class="info-item">
+        <view class="info-icon">BT</view>
+        <view class="info-content">
+          <text class="info-label">连接方式</text>
+          <text class="info-value">BLE 低功耗蓝牙</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Debug: Clear Login -->
+  <view class="debug-link" bindtap="clearLogin">
+    <text>清除登录信息</text>
+  </view>
+
+</view>

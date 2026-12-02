@@ -1,0 +1,105 @@
+<view class="container">
+  <!-- Canvas Area -->
+  <view class="canvas-container">
+    <canvas 
+      id="waveCanvas"
+      type="2d"
+      class="wave-canvas"
+    ></canvas>
+    
+    <!-- Direction Labels -->
+    <view class="direction-labels" wx:if="{{showTravelingWaves}}">
+      <view class="direction-row">
+        <view class="direction-item">
+          <view class="arrow-line red"></view>
+          <view class="arrow-head red"></view>
+          <text class="direction-text">Direction of red wave</text>
+        </view>
+        <view class="direction-item reverse">
+          <view class="arrow-line blue"></view>
+          <view class="arrow-head blue"></view>
+          <text class="direction-text">Direction of blue wave</text>
+        </view>
+      </view>
+    </view>
+    
+    <!-- Legend -->
+    <view class="legend" wx:if="{{showTravelingWaves}}">
+      <view class="legend-item">
+        <view class="legend-line red"></view>
+        <text class="legend-text">incident wave</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-line blue"></view>
+        <text class="legend-text">reflected wave</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-line black"></view>
+        <text class="legend-text">combined wave</text>
+      </view>
+    </view>
+    
+    <view class="legend simple" wx:if="{{!showTravelingWaves}}">
+      <view class="legend-item">
+        <view class="legend-dot filled"></view>
+        <text class="legend-text">node</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot hollow"></view>
+        <text class="legend-text">antinode</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Controls -->
+  <view class="controls">
+    <!-- Harmonic Selector -->
+    <view class="harmonic-section">
+      <text class="section-label">谐波模式 (Harmonic)</text>
+      <view class="harmonic-buttons">
+        <view 
+          class="harmonic-btn {{n === 1 ? 'active' : ''}}"
+          data-n="1"
+          bindtap="onNChange"
+        >n=1</view>
+        <view 
+          class="harmonic-btn {{n === 2 ? 'active' : ''}}"
+          data-n="2"
+          bindtap="onNChange"
+        >n=2</view>
+        <view 
+          class="harmonic-btn {{n === 3 ? 'active' : ''}}"
+          data-n="3"
+          bindtap="onNChange"
+        >n=3</view>
+        <view 
+          class="harmonic-btn {{n === 4 ? 'active' : ''}}"
+          data-n="4"
+          bindtap="onNChange"
+        >n=4</view>
+        <view 
+          class="harmonic-btn {{n === 5 ? 'active' : ''}}"
+          data-n="5"
+          bindtap="onNChange"
+        >n=5</view>
+      </view>
+      <text class="harmonic-desc">{{n === 1 ? '基频 (Fundamental)' : '第' + n + '谐波 (Harmonic ' + n + ')'}}</text>
+    </view>
+    
+    <!-- Control Buttons -->
+    <view class="control-buttons">
+      <button class="control-btn {{isPlaying ? 'pause' : 'play'}}" bindtap="togglePlay">
+        {{isPlaying ? '暂停' : '播放'}}
+      </button>
+      <button class="control-btn outline {{showTravelingWaves ? 'active' : ''}}" bindtap="toggleTravelingWaves">
+        {{showTravelingWaves ? '隐藏行波' : '显示行波'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- Footer Actions -->
+  <view class="footer-actions">
+    <button class="action-btn outline" bindtap="onComplete">完成学习</button>
+    <button class="action-btn primary" bindtap="skipToExperiment">开始实验</button>
+  </view>
+</view>

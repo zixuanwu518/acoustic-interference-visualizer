@@ -1,0 +1,107 @@
+<view class="container">
+
+  <!-- Page Header -->
+  <view class="page-header">
+    <view class="page-title">设备连接</view>
+    <view class="page-subtitle">连接 Acoustic Instrument</view>
+  </view>
+
+  <!-- Connection Card -->
+  <view class="card connect-card">
+    <view class="connect-hero">
+      <!-- 动态状态图标 -->
+      <view class="status-ring {{connected ? 'connected' : (isConnecting ? 'searching' : '')}}">
+        <view class="status-icon">
+          <text wx:if="{{connected}}">OK</text>
+          <text wx:elif="{{isConnecting}}">...</text>
+          <text wx:else>--</text>
+        </view>
+      </view>
+
+      <!-- 状态标题 -->
+      <view class="connect-status-title" wx:if="{{connected}}">设备已就绪</view>
+      <view class="connect-status-title" wx:elif="{{isConnecting}}">正在搜索设备…</view>
+      <view class="connect-status-title" wx:else>准备连接</view>
+
+      <!-- 状态描述 -->
+      <view class="connect-status-desc" wx:if="{{connected}}">连接成功，即将跳转到参数设置</view>
+      <view class="connect-status-desc" wx:elif="{{isConnecting}}">请确保仪器已开机并位于附近</view>
+      <view class="connect-status-desc" wx:else>开启仪器电源后点击下方按钮开始搜索</view>
+    </view>
+
+    <!-- Status Badge -->
+    <view class="status-badge-container">
+      <view class="modern-badge {{connected ? 'success' : (isConnecting ? 'searching' : 'idle')}}">
+        {{statusMsg}}
+      </view>
+    </view>
+
+    <!-- Connect Button -->
+    <button class="btn-primary connect-btn {{connected ? 'disabled' : ''}}"
+            bindtap="startConnect"
+            disabled="{{connected || isConnecting}}">
+      <text class="btn-icon">{{isConnecting ? '...' : (connected ? 'OK' : 'Scan')}}</text>
+      <text>{{isConnecting ? '搜索中…' : (connected ? '已连接' : '搜索并连接')}}</text>
+    </button>
+
+  </view>
+
+  <!-- Device Info Card -->
+  <view class="card info-card">
+    <view class="card-header">
+      <view class="section-icon">i</view>
+      <view class="card-title">设备信息</view>
+    </view>
+    
+    <view class="device-info-list">
+      <view class="device-info-item">
+        <view class="info-icon">*</view>
+        <view class="info-content">
+          <text class="info-label">目标设备</text>
+          <text class="info-value">Acoustic_Instrument</text>
+        </view>
+      </view>
+      
+      <view class="device-info-item">
+        <view class="info-icon">BLE</view>
+        <view class="info-content">
+          <text class="info-label">通信协议</text>
+          <text class="info-value">BLE 低功耗蓝牙</text>
+        </view>
+      </view>
+      
+      <view class="device-info-item">
+        <view class="info-icon">RSS</view>
+        <view class="info-content">
+          <text class="info-label">连接状态</text>
+          <text class="info-value {{connected ? 'status-connected' : 'status-disconnected'}}">
+            {{connected ? '已连接' : '未连接'}}
+          </text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Tips Card -->
+  <view class="card tips-card" wx:if="{{!connected && !isConnecting}}">
+    <view class="card-header">
+      <view class="section-icon">!</view>
+      <view class="card-title">连接提示</view>
+    </view>
+    <view class="tips-list">
+      <view class="tip-item">
+        <text class="tip-number">1</text>
+        <text class="tip-text">确保设备已开机并处于蓝牙广播模式</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">2</text>
+        <text class="tip-text">将手机靠近设备（建议距离 &lt;2米）</text>
+      </view>
+      <view class="tip-item">
+        <text class="tip-number">3</text>
+        <text class="tip-text">确保手机蓝牙功能已开启</text>
+      </view>
+    </view>
+  </view>
+
+</view>

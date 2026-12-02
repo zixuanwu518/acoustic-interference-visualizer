@@ -1,0 +1,462 @@
+/* ===================================================
+   适配微信小程序的 WXSS 变量系统
+   =================================================== */
+
+/* ---------- CSS Variables (Design Tokens) ---------- */
+page {
+  /* Brand Colors */
+  --color-primary: #292524;
+  --color-primary-active: #0c0a09;
+  
+  /* Surface Colors */
+  --color-canvas: #f5f5f5;
+  --color-canvas-soft: #fafafa;
+  --color-surface-card: #ffffff;
+  --color-surface-strong: #f0efed;
+  
+  /* Hairlines */
+  --color-hairline: #e7e5e4;
+  --color-hairline-soft: #f0efed;
+  --color-hairline-strong: #d6d3d1;
+  
+  /* Text Colors */
+  --color-ink: #0c0a09;
+  --color-body: #4e4e4e;
+  --color-muted: #777169;
+  --color-muted-soft: #a8a29e;
+  --color-on-primary: #ffffff;
+  
+  /* Semantic */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  
+  /* Spacing */
+  --spacing-xs: 8rpx;
+  --spacing-sm: 12rpx;
+  --spacing-base: 16rpx;
+  --spacing-md: 20rpx;
+  --spacing-lg: 24rpx;
+  --spacing-xl: 32rpx;
+  --spacing-section: 48rpx;
+  
+  /* Border Radius */
+  --rounded-md: 8rpx;
+  --rounded-lg: 12rpx;
+  --rounded-xl: 16rpx;
+  --rounded-pill: 9999rpx;
+  
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.04);
+  
+  /* Page Base */
+  background-color: var(--color-canvas);
+  font-family: -apple-system, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+  font-size: 15px;
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  padding: 24rpx 32rpx 48rpx;
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+}
+
+/* ---------- Page Header ---------- */
+.page-header {
+  padding: 16rpx 0 32rpx;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 300;
+  font-family: "EB Garamond", "Times New Roman", serif;
+  color: var(--color-ink);
+  letter-spacing: -0.8px;
+  line-height: 1.08;
+}
+
+.page-subtitle {
+  font-size: 14px;
+  color: var(--color-muted);
+  margin-top: 8rpx;
+  letter-spacing: 0.14px;
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--color-surface-card);
+  border-radius: var(--rounded-xl);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
+  box-shadow: var(--shadow-card);
+  border: 1rpx solid var(--color-hairline);
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.96px;
+  margin-bottom: 16rpx;
+}
+
+.card-value {
+  font-size: 17px;
+  color: var(--color-ink);
+  font-weight: 500;
+}
+
+/* ---------- Divider ---------- */
+.divider {
+  height: 1px;
+  background: #F2F2F7;
+  margin: 0 -20px;
+}
+
+/* ---------- Form Row ---------- */
+.form-row {
+  padding: 24rpx 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row + .form-row {
+  border-top: 1rpx solid var(--color-hairline-soft);
+}
+
+.form-label {
+  font-size: 14px;
+  color: var(--color-muted);
+  font-weight: 500;
+  margin-bottom: 16rpx;
+  letter-spacing: 0.14px;
+}
+
+/* ---------- Text Input (关键：无色块，边框样式) ---------- */
+.form-input,
+input[type="text"],
+input[type="number"],
+input[type="digit"] {
+  background: var(--color-surface-card);
+  border: 1.5px solid var(--color-hairline-strong);
+  border-radius: var(--rounded-md);
+  padding: 24rpx 32rpx;
+  font-size: 16px;
+  color: var(--color-ink);
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 96rpx;
+  height: 96rpx;
+  line-height: 1.5;
+}
+
+.form-input:focus,
+input:focus {
+  border-color: var(--color-primary);
+  border-width: 2px;
+  outline: none;
+}
+
+.form-input::placeholder,
+input::placeholder {
+  color: var(--color-muted-soft);
+}
+
+.form-input:disabled,
+input:disabled {
+  background: var(--color-canvas-soft);
+  color: var(--color-muted-soft);
+  border-color: var(--color-hairline);
+}
+
+/* ---------- Stat Row (key-value inline) ---------- */
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+}
+
+.stat-row + .stat-row {
+  border-top: 1px solid #F2F2F7;
+}
+
+.stat-label {
+  font-size: 15px;
+  color: #1C1C1E;
+}
+
+.stat-value {
+  font-size: 15px;
+  color: #8E8E93;
+  font-weight: 500;
+}
+
+.stat-value.accent {
+  color: #0071E3;
+  font-weight: 600;
+}
+
+.stat-value.success {
+  color: #30D158;
+  font-weight: 600;
+}
+
+.stat-value.warning {
+  color: #FF9F0A;
+  font-weight: 600;
+}
+
+.stat-value.danger {
+  color: #FF3B30;
+  font-weight: 600;
+}
+
+/* ---------- Progress Bar ---------- */
+.progress-wrap {
+  margin-top: 12rpx;
+}
+
+.progress-track {
+  height: 8rpx;
+  background: var(--color-hairline);
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-primary);
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12rpx;
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+/* ---------- Status Badge ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8rpx 20rpx;
+  border-radius: var(--rounded-pill);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badge-blue {
+  background: var(--color-canvas-soft);
+  color: var(--color-primary);
+}
+
+.badge-green {
+  background: rgba(22, 163, 74, 0.12);
+  color: var(--color-success);
+}
+
+.badge-gray {
+  background: var(--color-canvas-soft);
+  color: var(--color-muted);
+}
+
+.badge-red {
+  background: rgba(220, 38, 38, 0.10);
+  color: var(--color-error);
+}
+
+/* ---------- Icon + Label Row ---------- */
+.icon-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.icon-box-blue   { background: rgba(0, 113, 227, 0.10); }
+.icon-box-green  { background: rgba(48, 209, 88, 0.12); }
+.icon-box-orange { background: rgba(255, 159, 10, 0.12); }
+.icon-box-red    { background: rgba(255, 59, 48, 0.10); }
+
+.icon-img {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Primary Button (Ink Pill) ---------- */
+.btn-primary {
+  width: 100%;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--rounded-pill);
+  padding: 0 48rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: none;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.btn-primary:active {
+  background: var(--color-primary-active);
+}
+
+.btn-primary[disabled],
+.btn-primary.disabled {
+  background: var(--color-muted-soft);
+  color: var(--color-canvas);
+}
+
+/* ---------- Secondary / Outline Button ---------- */
+.btn-secondary {
+  width: 100%;
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--rounded-pill);
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: 1.5px solid var(--color-hairline-strong);
+  margin: 0;
+}
+
+.btn-secondary[disabled] {
+  color: var(--color-muted-soft);
+  border-color: var(--color-hairline);
+}
+
+/* ---------- Danger Button ---------- */
+.btn-danger {
+  width: 100%;
+  background: var(--color-surface-card);
+  color: var(--color-error);
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: var(--rounded-pill);
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  border: 1.5px solid var(--color-error);
+  margin: 0;
+}
+
+/* ---------- Button Group ---------- */
+.btn-group {
+  display: flex;
+  gap: 24rpx;
+  margin-top: 16rpx;
+}
+
+.btn-group .btn-primary,
+.btn-group .btn-secondary,
+.btn-group .btn-danger {
+  flex: 1;
+}
+
+/* ---------- Status Message ---------- */
+.status-msg {
+  font-size: 14px;
+  color: var(--color-muted);
+  text-align: center;
+  margin-top: 24rpx;
+  line-height: 1.5;
+}
+
+/* ---------- Canvas Wrap ---------- */
+.canvas-wrap {
+  background: var(--color-canvas-soft);
+  border-radius: var(--rounded-lg);
+  overflow: hidden;
+  margin-top: 8rpx;
+  border: 1rpx solid var(--color-hairline);
+}
+
+/* ---------- Center Hero Block ---------- */
+.hero-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px 20px 28px;
+}
+
+.hero-icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.hero-icon-wrap.blue  { background: rgba(0, 113, 227, 0.10); }
+.hero-icon-wrap.green { background: rgba(48, 209, 88, 0.12); }
+
+.hero-icon-wrap .hero-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.hero-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1C1C1E;
+  letter-spacing: -0.3px;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.hero-desc {
+  font-size: 14px;
+  color: #8E8E93;
+  text-align: center;
+  line-height: 1.6;
+}
+
+/* ---------- Result Conclusion Block ---------- */
+.conclusion-block {
+  background: var(--color-canvas-soft);
+  border-radius: var(--rounded-lg);
+  padding: 24rpx 32rpx;
+  margin-top: 8rpx;
+  border: 1rpx solid var(--color-hairline);
+}
+
+.conclusion-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.96px;
+  margin-bottom: 12rpx;
+}
+
+.conclusion-text {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-ink);
+  line-height: 1.5;
+}

@@ -1,0 +1,259 @@
+<view class="container">
+  <!-- Progress Indicator -->
+  <view class="progress-bar">
+    <view 
+      class="progress-dot {{currentSection === index ? 'active' : ''}} {{currentSection > index ? 'completed' : ''}}"
+      wx:for="{{sections}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="goToSection"
+    >
+      <view class="dot-inner"></view>
+    </view>
+    <view class="progress-line">
+      <view class="progress-fill" style="width: {{(currentSection / (totalSections - 1)) * 100}}%"></view>
+    </view>
+  </view>
+
+  <!-- Section Header -->
+  <view class="section-header">
+    <text class="section-label">SECTION 1 · {{currentSection + 1}} / {{totalSections}}</text>
+    <text class="section-title">{{sections[currentSection].title}}</text>
+    <text class="section-subtitle">{{sections[currentSection].subtitle}}</text>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 0: 驻波的物理本质 -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 0}}">
+    <view class="card">
+      <text class="card-title">从行波到驻波</text>
+      <text class="card-text">
+        驻波作为波动学中最为经典的干涉现象之一，其不仅是大学物理教学中的核心知识点，更是声学工程、微机电系统以及量子力学波函数模型的重要物理原型。从宏观的物理图像观察，驻波并非传统意义上在空间中不断迁移的行波，而是一种由两列相向传播的相干波在特定边界条件下相互叠加而形成的稳态空间分布图样。
+      </text>
+      <text class="card-text">
+        在这种图样中，介质内各质点的振动相位表现出高度的同步性，但其振幅却随空间坐标的改变而发生剧烈波动，从而在物理空间内刻画出静止不动的波节与波腹。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">驻波方程</text>
+      <text class="card-text">
+        驻波为两个波长、周期、频率和波速皆相同的波相向行进干涉而成的合成波。设沿 x 轴正方向传播的入射波为
+        <text class="inline-formula">y₁ = A sin(kx − ωt)</text>，沿 x 轴负方向传播的反射波为
+        <text class="inline-formula">y₂ = A sin(kx + ωt)</text>，其中 A 为振幅，k 为波数，ω 为角频率。
+      </text>
+      <text class="card-text">两列波叠加后的结果为：</text>
+      <formula-renderer src="/assets/formulas/s1_standing_wave.png"></formula-renderer>
+      <text class="card-text">
+        该方程表明振幅部分 2A sin(kx) 仅与位置有关，时间部分 cos(ωt) 表明所有点都在以相同的角频率做简谐振动。这意味着介质中每个点的振幅是固定的，不再随时间改变传播位置——这定义了一个不随时间改变的振幅包络线。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">形成条件</text>
+      <text class="card-text">
+        在气体介质中，声波作为一种典型的纵波，其传播过程涉及到空气分子的稠密与稀疏交替运动。当一列简谐声波在管路中传播并遭遇阻抗不匹配的边界时，会发生能量的反射。假设入射波与反射波在传播过程中能量衰减较小，且频率与波长保持恒定，两波相互作用即进入干涉状态。
+      </text>
+      <view class="feature-list">
+        <view class="feature-item">
+          <view class="feature-dot"></view>
+          <view class="feature-body">
+            <text class="feature-bullet">波形不传播</text>
+            <text class="feature-desc">波形"静止"在空间中，只有各点的振幅随时间变化，节点始终保持静止</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-dot"></view>
+          <view class="feature-body">
+            <text class="feature-bullet">能量不传递</text>
+            <text class="feature-desc">能量以动能和势能的形式在节点和腹点之间交换储存，不向远处传播</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-dot"></view>
+          <view class="feature-body">
+            <text class="feature-bullet">振幅包络</text>
+            <text class="feature-desc">不同位置的振幅不同，从 0 到最大值周期性分布，形成稳定的振幅包络线</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 1: 波节与波腹 -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 1}}">
+    <view class="card">
+      <text class="card-title">波节（Node）</text>
+      <text class="card-text">
+        驻波中振幅始终为零的点称为<strong>波节</strong>。在波节处，两列波引起的振动相位相反，始终相互抵消。由于波节静止不动，所以波形没有传播。
+      </text>
+      <formula-renderer src="/assets/formulas/s1_node_pos.png" note="其中 n 为整数，k 为波数"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">波腹（Antinode）</text>
+      <text class="card-text">
+        驻波中振幅最大的点称为<strong>波腹</strong>。在波腹处，两列波引起的振动相位相同，始终相互加强，振幅达到 2A。
+      </text>
+      <formula-renderer src="/assets/formulas/s1_antinode_pos.png" note="相邻波腹间距为半个波长 λ/2"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">声压与位移的关系</text>
+      <text class="card-text">
+        需要特别注意的是：在位移波的波节位置，空气分子的稠密与稀疏变化最为剧烈，因此该处对应声压变化的幅值最大处；反之，位移的波腹对应声压变化的零点。
+      </text>
+      <view class="insight-box">
+        <text class="insight-label">传感器提示</text>
+        <text class="insight-text">
+          本课题选用的 MAX4466 麦克风属于压力敏感型传感器，其实际捕获的是声压分布图样，即在位移波节处获得最强电信号。
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 2: 边界条件与量子化 -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 2}}">
+    <view class="card">
+      <text class="card-title">边界条件的物理意义</text>
+      <text class="card-text">
+        驻波的形成对物理空间的尺度具有极强的选择性。这种选择性在数学上体现为边界条件的量子化约束。对于两端固定的弦线，求解其上的横振动相当于求解波动方程：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_boundary_pde.png"></formula-renderer>
+      <text class="card-text">
+        在边界条件 ψ(0,t) = ψ(L,t) = 0 和适当初始条件下的解。通过分离变量法可以将此初值问题转化为本征值问题，并求得不同本征值对应的特解。每个特解都对应弦线上以两个端点为波节的一列驻波。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">量子化约束</text>
+      <text class="card-text">
+        其中最小的本征值对应波长最长、频率最低的振动，该频率被称为基频。其余的振动频率都是基频的整数倍。这解释了为何乐器在特定的长度下只能发出特定基频及其倍频的声音。
+      </text>
+      <view class="insight-box">
+        <text class="insight-label">核心认识</text>
+        <text class="insight-text">
+          驻波条件实际上是解偏微分方程时的本征值问题。不同边界（Fixed/Free）只是在筛选不同的波矢 kₙ，这构成了希尔伯特空间中不同的本征基。
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ============================================================ -->
+  <!-- Section 3: 驻波测声速原理 -->
+  <!-- ============================================================ -->
+  <view class="content" wx:if="{{currentSection === 3}}">
+    <view class="card">
+      <text class="card-title">基本原理</text>
+      <text class="card-text">
+        在声学测量中，驻波法是一种经典且精确的声速测量方法。其核心思想是：当声波在具有一定长度的管中传播时，若管的两端形成波节（刚性壁），则管内可形成稳定的驻波共振。
+      </text>
+      <text class="card-text">
+        根据波动理论，波速、频率与波长满足基本关系：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_wave_speed.png" note="v 为波速，f 为频率，λ 为波长"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">共振条件与波长关系</text>
+      <text class="card-text">
+        对于两端固定的共振管（或一端封闭的管），驻波形成的条件是管长 L 等于半波长的整数倍：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_standing_condition.png" note="n 为谐波阶数，n=1 对应基频"></formula-renderer>
+      <text class="card-text">
+        由此可解出各阶共振对应的波长：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_wavelength.png"></formula-renderer>
+    </view>
+
+    <view class="card">
+      <text class="card-title">声速计算公式</text>
+      <text class="card-text">
+        将波长表达式代入波速公式，得到利用驻波测量声速的核心公式：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_speed_formula.png" highlight="{{true}}" note="通过测量共振频率 fn 和管长 L，即可计算声速 v"></formula-renderer>
+      <text class="card-text">
+        这意味着：只要测量出管的长度和对应的共振频率，就能精确计算出声波在该介质中的传播速度。
+      </text>
+    </view>
+
+    <view class="card">
+      <text class="card-title">频率与谐波的关系</text>
+      <text class="card-text">
+        基频（最低共振频率）与管长和声速的关系为：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_fundamental.png"></formula-renderer>
+      <text class="card-text">
+        高阶谐频是基频的整数倍：
+      </text>
+      <formula-renderer src="/assets/formulas/s1_harmonic.png"></formula-renderer>
+      <view class="insight-box">
+        <text class="insight-label">实验提示</text>
+        <text class="insight-text">
+          在实际测量中，通过改变频率使管内形成驻波共振，记录共振频率点。利用多个谐频点计算声速并取平均，可以有效减小测量误差。
+        </text>
+      </view>
+    </view>
+
+    <view class="card">
+      <text class="card-title">方法优势</text>
+      <view class="feature-list">
+        <view class="feature-item">
+          <view class="feature-dot"></view>
+          <view class="feature-body">
+            <text class="feature-bullet">原理清晰</text>
+            <text class="feature-desc">基于经典波动理论，物理图像直观易懂</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-dot"></view>
+          <view class="feature-body">
+            <text class="feature-bullet">精度较高</text>
+            <text class="feature-desc">频率测量精度高，管长可精确测定，结果可靠</text>
+          </view>
+        </view>
+        <view class="feature-item">
+          <view class="feature-dot"></view>
+          <view class="feature-body">
+            <text class="feature-bullet">多频验证</text>
+            <text class="feature-desc">利用多个谐频点互相验证，提高结果可信度</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="cta-card">
+      <text class="cta-text">概念引入完成，继续深入数学推导</text>
+      <button class="cta-btn primary" bindtap="goToDerivation">进入推导</button>
+    </view>
+  </view>
+
+  <!-- Navigation Footer -->
+  <view class="nav-footer">
+    <button 
+      class="nav-btn outline {{currentSection === 0 ? 'disabled' : ''}}"
+      bindtap="prevSection"
+      disabled="{{currentSection === 0}}"
+    >上一节</button>
+    
+    <view class="nav-actions" wx:if="{{currentSection === totalSections - 1}}">
+      <button class="nav-btn outline" bindtap="goToSimulator">交互演示</button>
+      <button class="nav-btn primary" bindtap="goToDerivation">进入推导</button>
+    </view>
+    <button 
+      wx:else
+      class="nav-btn primary"
+      bindtap="nextSection"
+    >下一节</button>
+  </view>
+
+  <!-- Skip Option -->
+  <view class="skip-bar" wx:if="{{currentSection < totalSections - 1}}">
+    <text class="skip-link" bindtap="skipToExperiment">跳过理论，直接开始实验 ></text>
+  </view>
+</view>
